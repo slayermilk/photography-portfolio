@@ -1,0 +1,110 @@
+{
+  "name": "Mufazzal Mohammed",
+  "city": "Abu Dhabi",
+  "email": "mufazzalfeyzee26@gmail.com",
+  "whatsapp": "",
+  "instagram": "",
+  "portrait": "portrait.jpg",
+  "about_photo": "f1-7.jpg",
+
+  "home": [
+    ["f1-11.jpg"],
+    ["DSC08478.jpg", "mclaren ehadlights.jpg"],
+    ["kaburger-menu.jpg", "kaburger-menu 2.jpg"],
+    ["f1-2.jpg", "DSC01882.jpg"],
+    ["DSC09206.jpg", "birds flap.jpg"]
+  ],
+
+  "categories": [
+    {
+      "id": "motorsport",
+      "name": "Motorsport and cars",
+      "rows": [
+        ["f1-11.jpg"],
+        ["f1-4.jpg", "f1-5.jpg"],
+        ["race roller 2.jpg", "f1-2.jpg"],
+        ["f1-7.jpg"],
+        ["porsche roller 1-2.jpg", "mclaren ehadlights.jpg"]
+      ]
+    },
+    {
+      "id": "sport",
+      "name": "Sport",
+      "rows": [["DSC09206.jpg", "DSC08478.jpg", "DSC05636.jpg", "DSC09220.jpg"]]
+    },
+    {
+      "id": "food",
+      "name": "Food",
+      "rows": [["kaburger-menu.jpg", "kaburger-menu 2.jpg", "kaburger-menu-3.jpg"]]
+    },
+    {
+      "id": "apparel",
+      "name": "Apparel",
+      "rows": [
+        ["DSC01871.jpg", "DSC01897.jpg", "DSC01882.jpg"],
+        ["streetwear-3.JPG", "streetwear-10.JPG"],
+        ["sports-5.jpg"]
+      ]
+    },
+    {
+      "id": "wildlife",
+      "name": "Wildlife",
+      "rows": [["birds flap.jpg"], ["bird 1.jpg", "bird 2.jpg"]]
+    }
+  ],
+
+  "photos": {
+    "f1-11.jpg": { "title": "Formula 1 at night", "alt": "A black and silver Formula 1 car held sharp while the track lights and barriers streak past" },
+    "f1-2.jpg": { "title": "Wheel to wheel", "alt": "Two Formula 1 cars, one black and silver, one pink and blue, side by side at speed" },
+    "f1-4.jpg": { "title": "McLaren, marina straight", "alt": "An orange McLaren Formula 1 car passing yachts moored beside the track at dusk" },
+    "f1-5.jpg": { "title": "Ferrari, marina straight", "alt": "A red Ferrari Formula 1 car passing brightly lit yachts at dusk" },
+    "f1-7.jpg": { "title": "Abu Dhabi Grand Prix", "alt": "Floodlit night view over the Abu Dhabi circuit, with the crowd in the stands and two cars leaving a corner" },
+    "race roller 2.jpg": { "title": "GT racing", "alt": "A blue and orange GT race car leading a green one down the start straight" },
+    "mclaren ehadlights.jpg": { "title": "McLaren", "alt": "The bonnet and headlights of a deep red McLaren, seen from above with its doors raised" },
+    "porsche roller 1-2.jpg": { "title": "Porsche, rolling", "alt": "A Porsche photographed on the move" },
+    "DSC09206.jpg": { "title": "Ready position", "alt": "A padel player crouched and ready on a purple court under warm spotlights" },
+    "DSC09220.jpg": { "title": "Lasse Padel", "alt": "A padel player seen from behind, shirt reading Lasse Padel, with spotlights cutting through haze" },
+    "DSC08478.jpg": { "title": "Padel Beast", "alt": "A padel player in a maroon shirt winding up a shot as the ball crosses at eye level" },
+    "DSC05636.jpg": { "title": "Overhead", "alt": "A padel player on a blue court looking up and lining up an overhead shot" },
+    "kaburger-menu.jpg": { "title": "Kaburger", "alt": "Food photograph from the Kaburger menu" },
+    "kaburger-menu 2.jpg": { "title": "Kaburger", "alt": "Food photograph from the Kaburger menu" },
+    "kaburger-menu-3.jpg": { "title": "Kaburger", "alt": "Food photograph from the Kaburger menu" },
+    "DSC01871.jpg": { "title": "Padel Besties Club, back print", "alt": "A model seen from behind in a white T-shirt with a large red Padel Besties Club print" },
+    "DSC01882.jpg": { "title": "Padel Besties Club", "alt": "A model in a white Padel Besties Club T-shirt looking to one side against black" },
+    "DSC01897.jpg": { "title": "Padel Besties Club, portrait", "alt": "A model in a white T-shirt chin resting on one hand against black" },
+    "streetwear-3.JPG": { "title": "Padel Beast streetwear", "alt": "Two folded Padel Beast T-shirts, one cream and one olive, on a white surface" },
+    "streetwear-10.JPG": { "title": "The Padel Project", "alt": "Close view of cream and olive T-shirts printed with a palm tree and padel court drawing" },
+    "sports-5.jpg": { "title": "Padel Beast sportswear", "alt": "Five Padel Beast sports shirts in white, red, blue, green and black on a rail" },
+    "birds flap.jpg": { "title": "Bulbuls", "alt": "Two bulbuls in mid-air with wings and tails spread, in front of trees and water" },
+    "bird 1.jpg": { "title": "Penguins, together", "alt": "Two African penguins preening each other on a rock, in black and white" },
+    "bird 2.jpg": { "title": "Penguins, resting", "alt": "Two African penguins lying side by side on a beach, in black and white" }
+  },
+
+  "films": [
+    { "file": "ali sports v2.mp4", "title": "Ali" },
+    { "file": "marc sports v1.mp4", "title": "Marc" },
+    { "file": "navid sports v1.mp4", "title": "Navid" }
+  ],
+
+  "clients": [
+    { "name": "Kaburger", "type": "Food", "text": "Food photography for this Dubai cloud kitchen, shot and edited for its menu and online content." },
+    { "name": "A2RL", "type": "Motorsport", "text": "Part of the media team covering an international racing event in Abu Dhabi." },
+    { "name": "Emirates Drift Championship", "type": "Motorsport", "text": "Photographed the energy and motion of the drift battles." },
+    { "name": "Padel Beast", "type": "Sport", "text": "All media for the sports club and fashion brand: shoots for the team, clients and academies, and six months of events. The account grew from 1.8k to 3k followers." },
+    { "name": "Hexagon Cup", "type": "Sport", "text": "Part of the media team for the launch at Emirates Palace, Abu Dhabi." },
+    { "name": "@ligita.mo and @lasse_padel", "type": "Sport", "text": "Content with two leading padel creators on Instagram." }
+  ],
+
+  "about": [
+    "I'm a photographer, videographer and graphic designer in Abu Dhabi. I shoot events, brands and social content, and I like to be hands-on from the first idea to the final edit.",
+    "In the past two years I've photographed drift battles, covered international racing, shot a burger menu for a Dubai kitchen and run media for a padel club. The subjects change. The aim is always an image with impact and a story behind it.",
+    "I'm open to commissions and full-time creative roles across the UAE."
+  ],
+
+  "resume": {
+    "summary": "Photographer, videographer and graphic designer with a hands-on approach to visual storytelling. Experienced in producing content for events, brands and social media, from the shoot to the finished edit.",
+    "skills": ["Photography", "Videography", "Photo editing", "Video production", "Graphic design", "Social media content"],
+    "tools": ["Claude", "Higgsfield"],
+    "education": "High School Diploma, Capital Institute Abu Dhabi"
+  }
+}

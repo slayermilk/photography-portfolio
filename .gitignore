@@ -1,0 +1,16 @@
+# Full-size photos and films stay on this computer
+originals/
+
+# Private planning notes (contain a phone number)
+BRIEF.md
+CONTENT.md
+
+# Design drafts
+accent-options.png
+logo/concepts/
+logo/build_concepts.py
+logo/options-comparison.png
+logo/final-preview.png
+
+.claude/
+__pycache__/
