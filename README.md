@@ -18,7 +18,9 @@ This needs Python and ffmpeg. It rewrites the HTML pages, so don't edit those by
 2. If `content.json` doesn't list it yet, add it under `photos` and to a row in a category, or under `films`.
 3. Run `python build.py`.
 
-The build makes web-sized copies without camera or location data. Files that are listed but missing are skipped, and the build prints their names. The Food category and the Film page appear once their files are there.
+The build makes web-sized copies without camera or location data. Files that are listed but missing are skipped, and the build prints their names. A film can have a `still`: the second of the film to show before it plays.
+
+The video behind the opening sentence is `hero_video` in `content.json`. The build removes its sound and smooths the loop. How dark it looks is the `opacity` under `.hero::after` in `assets/style.css`.
 
 For a portrait on the About page, save it as `originals/portrait.jpg`.
 

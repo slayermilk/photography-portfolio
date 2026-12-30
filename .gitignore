@@ -1,5 +1,7 @@
 # Full-size photos and films stay on this computer
 originals/
+*.zip
+.claude-download*
 
 # Private planning notes (contain a phone number)
 BRIEF.md

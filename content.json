@@ -6,6 +6,7 @@
   "instagram": "",
   "portrait": "portrait.jpg",
   "about_photo": "f1-7.jpg",
+  "hero_video": "26 recap render.mp4",
 
   "home": [
     ["f1-11.jpg"],
@@ -30,7 +31,11 @@
     {
       "id": "sport",
       "name": "Sport",
-      "rows": [["DSC09206.jpg", "DSC08478.jpg", "DSC05636.jpg", "DSC09220.jpg"]]
+      "rows": [
+        ["DSC09206.jpg", "DSC08478.jpg", "DSC05636.jpg", "DSC09220.jpg"],
+        ["DSC09427.jpg"],
+        ["DSC05270.jpg", "IMG_9115.jpg", "DSC02955.jpg", "DSC00067-2.jpg"]
+      ]
     },
     {
       "id": "food",
@@ -61,14 +66,19 @@
     "f1-7.jpg": { "title": "Abu Dhabi Grand Prix", "alt": "Floodlit night view over the Abu Dhabi circuit, with the crowd in the stands and two cars leaving a corner" },
     "race roller 2.jpg": { "title": "GT racing", "alt": "A blue and orange GT race car leading a green one down the start straight" },
     "mclaren ehadlights.jpg": { "title": "McLaren", "alt": "The bonnet and headlights of a deep red McLaren, seen from above with its doors raised" },
-    "porsche roller 1-2.jpg": { "title": "Porsche, rolling", "alt": "A Porsche photographed on the move" },
+    "porsche roller 1-2.jpg": { "title": "Porsche, start straight", "alt": "An orange and black Porsche race car held sharp on the start straight as the track blurs past" },
     "DSC09206.jpg": { "title": "Ready position", "alt": "A padel player crouched and ready on a purple court under warm spotlights" },
     "DSC09220.jpg": { "title": "Lasse Padel", "alt": "A padel player seen from behind, shirt reading Lasse Padel, with spotlights cutting through haze" },
     "DSC08478.jpg": { "title": "Padel Beast", "alt": "A padel player in a maroon shirt winding up a shot as the ball crosses at eye level" },
     "DSC05636.jpg": { "title": "Overhead", "alt": "A padel player on a blue court looking up and lining up an overhead shot" },
-    "kaburger-menu.jpg": { "title": "Kaburger", "alt": "Food photograph from the Kaburger menu" },
-    "kaburger-menu 2.jpg": { "title": "Kaburger", "alt": "Food photograph from the Kaburger menu" },
-    "kaburger-menu-3.jpg": { "title": "Kaburger", "alt": "Food photograph from the Kaburger menu" },
+    "kaburger-menu.jpg": { "title": "Grilled wrap and fries", "alt": "A grilled wrap cut in half, one part still in its printed paper, beside fries on a dark stone plate" },
+    "kaburger-menu 2.jpg": { "title": "Grilled wrap, close up", "alt": "Close view of the filling and grill marks on a cut wrap, with fries behind it" },
+    "kaburger-menu-3.jpg": { "title": "Loaded chicken fries", "alt": "Fries piled with sliced crispy chicken, jalapeños, tomato and yellow sauce on a dark stone plate" },
+    "DSC09427.jpg": { "title": "Hexagon season launch", "alt": "Two padel players touching hands on court in front of a screen reading 2027 Season Launch" },
+    "DSC05270.jpg": { "title": "Low volley", "alt": "A padel player in white crouching low with the racket ready under a Padel Beast banner" },
+    "IMG_9115.jpg": { "title": "At full stretch", "alt": "A padel player in maroon reaching out for the ball on a blue court" },
+    "DSC02955.jpg": { "title": "Eyes up", "alt": "A padel player in white leaning back for an overhead, watched by a crowd behind the fence" },
+    "DSC00067-2.jpg": { "title": "Under the lights", "alt": "A padel player in black stretching up for a smash on a purple court, lit from behind" },
     "DSC01871.jpg": { "title": "Padel Besties Club, back print", "alt": "A model seen from behind in a white T-shirt with a large red Padel Besties Club print" },
     "DSC01882.jpg": { "title": "Padel Besties Club", "alt": "A model in a white Padel Besties Club T-shirt looking to one side against black" },
     "DSC01897.jpg": { "title": "Padel Besties Club, portrait", "alt": "A model in a white T-shirt chin resting on one hand against black" },
@@ -81,9 +91,10 @@
   },
 
   "films": [
-    { "file": "ali sports v2.mp4", "title": "Ali" },
-    { "file": "marc sports v1.mp4", "title": "Marc" },
-    { "file": "navid sports v1.mp4", "title": "Navid" }
+    { "file": "ali sports v2.mp4", "title": "Ali, Padel Beast Performance" },
+    { "file": "marc sports v1.mp4", "still": 4.5, "title": "Marc, Padel Beast Performance" },
+    { "file": "marc & ali sports.mp4", "title": "Marc and Ali, Padel Beast Performance" },
+    { "file": "navid sports v1.mp4", "title": "Navid, Padel Beast Performance" }
   ],
 
   "clients": [

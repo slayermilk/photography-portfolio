@@ -13,18 +13,19 @@ themeButton.addEventListener("click", () => {
   labelTheme();
 });
 
-// The peak keeps climbing through the headline as you scroll.
-const peak = document.querySelector(".peak");
-if (peak && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  let queued = false;
-  addEventListener("scroll", () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => {
-      peak.style.setProperty("--shift", Math.max(-scrollY * 0.35, -400));
-      queued = false;
-    });
-  }, { passive: true });
+// Opening video. It stays a still picture for people who ask for less motion or less data.
+const video = document.querySelector(".hero-video");
+if (video) {
+  const pause = document.querySelector(".pause");
+  const label = () => { pause.textContent = video.paused ? "Play video" : "Pause video"; };
+  video.addEventListener("play", label);
+  video.addEventListener("pause", label);
+  pause.addEventListener("click", () => { video.paused ? video.play() : video.pause(); });
+  pause.hidden = false;
+  label();
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData) {
+    video.play().catch(label);
+  }
 }
 
 document.querySelector(".print")?.addEventListener("click", () => print());

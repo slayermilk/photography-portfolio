@@ -52,15 +52,32 @@ def convert_photo(name):
 
 def convert_film(name):
     src, s = ORIG / name, slug(name)
+    still = next(f.get("still", 1) for f in C["films"] if f["file"] == name)  # seconds in
     out, poster = FILM / f"{s}.mp4", FILM / f"{s}.webp"
     if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
         run("ffmpeg", "-y", "-v", "error", "-i", str(src), "-map_metadata", "-1", "-vf",
-            "scale='min(1920,iw)':'min(1920,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2",
+            "scale='min(1280,iw)':'min(1280,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2",
             "-c:v", "libx264", "-crf", "23", "-preset", "medium", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out))
-        run("ffmpeg", "-y", "-v", "error", "-ss", "1", "-i", str(out), "-frames:v", "1",
+        run("ffmpeg", "-y", "-v", "error", "-ss", str(still), "-i", str(out), "-frames:v", "1",
             "-c:v", "libwebp", "-quality", "80", str(poster))
     return name, dims(out)
+
+
+def convert_hero(name):
+    """The silent video behind the opening sentence. Its last second fades into its first, so the loop has no jump."""
+    src, out = ORIG / name, FILM / "hero.mp4"
+    if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
+        length = float(run("ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=duration",
+                           "-of", "csv=p=0", str(src)).split()[0])
+        run("ffmpeg", "-y", "-v", "error", "-i", str(src), "-map_metadata", "-1", "-filter_complex",
+            "[0:v:0]fps=24,scale=1600:-2,format=yuv420p,split[a][b];[a]trim=start=1,setpts=PTS-STARTPTS[main];"
+            "[b]trim=end=1,setpts=PTS-STARTPTS[head];"
+            f"[main][head]xfade=transition=fade:duration=1:offset={length - 2.05:.3f}[v]",
+            "-map", "[v]", "-an", "-c:v", "libx264", "-crf", "28", "-preset", "slow", "-pix_fmt", "yuv420p",
+            "-movflags", "+faststart", str(out))
+        run("ffmpeg", "-y", "-v", "error", "-i", str(out), "-frames:v", "1", "-c:v", "libwebp",
+            "-quality", "70", str(FILM / "hero.webp"))
 
 
 def media():
@@ -68,8 +85,9 @@ def media():
     data = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {"photos": {}, "films": {}}
     photos = [n for n in [*C["photos"], C["portrait"]] if (ORIG / n).exists()]
     films = [f["file"] for f in C["films"] if (ORIG / f["file"]).exists()]
-    if films:
-        FILM.mkdir(exist_ok=True)
+    FILM.mkdir(exist_ok=True)
+    if (ORIG / C["hero_video"]).exists():
+        convert_hero(C["hero_video"])
     with ThreadPoolExecutor(4) as pool:
         data["photos"].update(pool.map(convert_photo, photos))
     data["films"].update(map(convert_film, films))
@@ -77,7 +95,7 @@ def media():
     data["photos"] = {k: v for k, v in data["photos"].items() if k in wanted}
     MANIFEST.write_text(json.dumps(data, indent=1), encoding="utf-8")
     if ORIG.exists():
-        known = wanted | {f["file"] for f in C["films"]}
+        known = wanted | {C["hero_video"]} | {f["file"] for f in C["films"]}
         for p in sorted(ORIG.iterdir()):
             if p.name not in known:
                 print("Not used (add it to content.json):", p.name)
@@ -216,11 +234,17 @@ def main():
     who = f"{C['name']}, photographer and filmmaker in {C['city']}"
     films = (f'<section class="films"><h2>Film</h2><div class="row">{"".join(map(film_block, FILMS))}</div>'
              '</section>') if FILMS else ""
+    hero = pause = ""
+    if (FILM / "hero.mp4").exists():
+        hero = ('<video class="hero-video" src="film/hero.mp4" poster="film/hero.webp" muted loop playsinline '
+                'preload="none" aria-hidden="true" tabindex="-1"></video>')
+        pause = '<button type="button" class="pause" hidden>Pause video</button>'
     page("index.html", who, f"Motorsport, sport, food and brand photography and film by {C['name']}, based in {C['city']}.", f"""
 <section class="hero">
+{hero}
 <h1>I'm {e(C['name'])}, <em>a photographer and filmmaker</em> based in {e(C['city'])}.{CURSOR}</h1>
 <p class="hero-links"><a href="#work">See the work</a><a href="mailto:{e(C['email'])}">Get in touch</a></p>
-<div class="peak" aria-hidden="true"></div>
+{pause}
 </section>
 <section class="work" id="work"><h2>Selected work</h2>
 {photo_rows(C['home'], True)}
