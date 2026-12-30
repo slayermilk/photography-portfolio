@@ -9,11 +9,11 @@
   "hero_video": "26 recap render.mp4",
 
   "home": [
-    ["f1-11.jpg"],
-    ["DSC08478.jpg", "mclaren ehadlights.jpg"],
+    ["f1-4.jpg"],
+    ["DSC08478.jpg", "race roller 2.jpg"],
     ["kaburger-menu.jpg", "kaburger-menu 2.jpg"],
     ["f1-2.jpg", "DSC01882.jpg"],
-    ["DSC09206.jpg", "birds flap.jpg"]
+    ["DSC00067-2.jpg", "birds flap.jpg"]
   ],
 
   "categories": [
@@ -78,7 +78,7 @@
     "DSC05270.jpg": { "title": "Low volley", "alt": "A padel player in white crouching low with the racket ready under a Padel Beast banner" },
     "IMG_9115.jpg": { "title": "At full stretch", "alt": "A padel player in maroon reaching out for the ball on a blue court" },
     "DSC02955.jpg": { "title": "Eyes up", "alt": "A padel player in white leaning back for an overhead, watched by a crowd behind the fence" },
-    "DSC00067-2.jpg": { "title": "Under the lights", "alt": "A padel player in black stretching up for a smash on a purple court, lit from behind" },
+    "DSC00067-2.jpg": { "title": "Jon Sanz", "alt": "Padel player Jon Sanz, seen from behind, stretching up for a smash on a purple court, lit from behind" },
     "DSC01871.jpg": { "title": "Padel Besties Club, back print", "alt": "A model seen from behind in a white T-shirt with a large red Padel Besties Club print" },
     "DSC01882.jpg": { "title": "Padel Besties Club", "alt": "A model in a white Padel Besties Club T-shirt looking to one side against black" },
     "DSC01897.jpg": { "title": "Padel Besties Club, portrait", "alt": "A model in a white T-shirt chin resting on one hand against black" },

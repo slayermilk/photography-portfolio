@@ -30,6 +30,142 @@ if (video) {
 
 document.querySelector("button.print")?.addEventListener("click", () => print());
 
+const motion = root.classList.contains("motion");
+
+// Types an element's text, letter by letter. The rest of the text is there but hidden, so nothing moves.
+const type = (element, speed) => {
+  const caret = element.querySelector(".cursor");
+  const parts = [];
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) parts.push({ node: walker.currentNode, text: walker.currentNode.data });
+  element.setAttribute("aria-label", element.textContent);
+  for (const part of parts) {
+    part.rest = document.createElement("span");
+    part.rest.className = "untyped";
+    part.rest.textContent = part.text;
+    part.node.data = "";
+    part.node.after(part.rest);
+  }
+  element.classList.add("ready", "typing");
+  let part = 0;
+  let letter = 0;
+  const next = () => {
+    const { node, rest, text } = parts[part];
+    letter += 1;
+    node.data = text.slice(0, letter);
+    rest.textContent = text.slice(letter);
+    node.after(caret);
+    const typed = text[letter - 1];
+    if (letter === text.length) {
+      rest.remove();
+      part += 1;
+      letter = 0;
+    }
+    if (part < parts.length) return setTimeout(next, typed === "," ? speed * 6 : speed);
+    element.append(caret);
+    element.classList.remove("typing");
+    element.removeAttribute("aria-label");
+  };
+  setTimeout(next, 250);
+};
+
+if (motion) {
+  const headline = document.querySelector(".hero h1");
+  if (headline) type(headline, 28);
+
+  // Photos uncover and text rises as it comes into view. Whatever is already on screen stays put.
+  const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    seen.unobserve(entry.target);
+    if (entry.target.matches(".mail")) type(entry.target, 70);
+    else entry.target.classList.remove("wait");
+  }), { rootMargin: "0px 0px -10% 0px" });
+  const prepare = (selector, kind) => document.querySelectorAll(selector).forEach((element) => {
+    if (element.getBoundingClientRect().top < innerHeight) return;
+    const place = kind === "uncover" ? [...element.parentElement.children].indexOf(element) : 0;
+    element.style.setProperty("--late", `${place * 0.09}s`);
+    element.classList.add(kind, "wait");
+    seen.observe(element);
+  });
+  prepare(".row figure", "uncover");
+  prepare("section > h2, .clients li, .facts dl div, .more, .names li", "rise");
+  seen.observe(document.querySelector(".mail"));
+}
+
+// The menu steps aside while scrolling down and returns on the way up. The ring shows how far down the page is.
+const header = document.querySelector(".top");
+const toTop = document.querySelector(".to-top");
+const staysPut = document.querySelector(".about");
+let lastY = scrollY;
+const onScroll = () => {
+  const y = Math.max(scrollY, 0);
+  if (motion && !staysPut && Math.abs(y - lastY) > 4) header.classList.toggle("away", y > 400 && y > lastY);
+  if (y < 400) header.classList.remove("away");
+  toTop.classList.toggle("on", y > innerHeight * 0.8);
+  toTop.style.setProperty("--read", Math.min(y / Math.max(root.scrollHeight - innerHeight, 1), 1));
+  lastY = y;
+};
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+toTop.addEventListener("click", () => scrollTo({ top: 0 }));
+
+// Custom cursor. Only for a real mouse; the normal pointer is hidden only while this one is showing.
+let focusFrame = null;
+if (motion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  focusFrame = document.createElement("div");
+  focusFrame.className = "focus";
+  focusFrame.setAttribute("aria-hidden", "true");
+  focusFrame.innerHTML = '<i class="frame"><b></b><b></b><b></b><b></b></i><i class="point"></i>';
+  document.body.append(focusFrame);
+  const [frame, point] = focusFrame.children;
+  const mouse = { x: 0, y: 0 };
+  const trail = { x: 0, y: 0 };
+  let last = 0; // time of the previous frame, 0 when at rest
+  const follow = (now) => {
+    // Based on time, so it glides the same on 60 Hz and 144 Hz screens.
+    const share = 1 - Math.exp(-Math.min(now - last, 50) / 55);
+    last = now;
+    trail.x += (mouse.x - trail.x) * share;
+    trail.y += (mouse.y - trail.y) * share;
+    const resting = Math.hypot(mouse.x - trail.x, mouse.y - trail.y) < 0.1;
+    if (resting) Object.assign(trail, mouse);
+    frame.style.transform = `translate3d(${trail.x}px, ${trail.y}px, 0)`;
+    if (resting) last = 0;
+    else requestAnimationFrame(follow);
+  };
+  const showCursor = (on) => {
+    focusFrame.classList.toggle("on", on);
+    root.classList.toggle("own-cursor", on);
+  };
+  const lookAt = (target) => {
+    focusFrame.dataset.over = target?.closest?.(".row a, .viewer img") ? "photo" : target?.closest?.("a, button") ? "link" : "";
+    focusFrame.dataset.on = target?.closest?.(".mark") ? "mark" : target?.closest?.(".row a, .hero, .viewer, .portrait") ? "dark" : "";
+  };
+  addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+    mouse.x = event.clientX;
+    mouse.y = event.clientY;
+    if (!focusFrame.classList.contains("on")) Object.assign(trail, mouse);
+    // The browser's own video controls keep the normal pointer.
+    showCursor(!event.target.closest?.(".films video"));
+    point.style.transform = `translate3d(${mouse.x}px, ${mouse.y}px, 0)`;
+    lookAt(event.target);
+    if (!last) {
+      last = performance.now();
+      requestAnimationFrame(follow);
+    }
+  }, { passive: true });
+  addEventListener("scroll", () => lookAt(document.elementFromPoint(mouse.x, mouse.y)), { passive: true });
+  // A photo can uncover underneath a mouse that isn't moving.
+  document.addEventListener("transitionend", (event) => {
+    if (event.propertyName === "clip-path") lookAt(document.elementFromPoint(mouse.x, mouse.y));
+  });
+  addEventListener("pointerdown", () => focusFrame.classList.add("press"));
+  addEventListener("pointerup", () => focusFrame.classList.remove("press"));
+  addEventListener("pointercancel", () => focusFrame.classList.remove("press"));
+  root.addEventListener("pointerleave", () => showCursor(false));
+}
+
 // Photo viewer. Without JavaScript the links simply open the large photo.
 const viewer = document.querySelector(".viewer");
 if (viewer) {
@@ -41,7 +177,7 @@ if (viewer) {
     const link = links[index];
     img.src = link.href;
     img.alt = link.querySelector("img").alt;
-    viewer.querySelector("figcaption").textContent = link.nextElementSibling.textContent;
+    if (motion) img.animate([{ opacity: 0, transform: "scale(.98)" }, { opacity: 1, transform: "none" }], { duration: 350, easing: "ease-out" });
     viewer.querySelector(".count").textContent = `${index + 1} / ${links.length}`;
     new Image().src = links[(index + 1) % links.length].href;
   };
@@ -50,10 +186,12 @@ if (viewer) {
     event.preventDefault();
     show(i);
     viewer.showModal();
+    if (focusFrame) viewer.append(focusFrame); // an open dialog covers everything outside it
     root.style.overflow = "hidden";
   }));
   viewer.addEventListener("close", () => {
     root.style.overflow = "";
+    if (focusFrame) document.body.append(focusFrame);
     img.removeAttribute("src");
     links[index].focus({ preventScroll: true });
     links[index].scrollIntoView({ block: "nearest" });

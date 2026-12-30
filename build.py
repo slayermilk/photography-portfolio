@@ -136,9 +136,8 @@ def photo_rows(rows, eager_first=False):
         figs = ""
         for n in row:
             sizes = f"(max-width: 700px) {'50vw' if tall else '100vw'}, {round(92 * ratio(n) / total)}vw"
-            t = C["photos"][n]["title"]
             figs += (f'<figure style="--r:{ratio(n):.4f}"><a href="img/{slug(n)}-2200.webp" data-view>'
-                     f'{picture(n, sizes, eager_first and i == 0)}</a><figcaption>{e(t)}</figcaption></figure>')
+                     f'{picture(n, sizes, eager_first and i == 0)}</a></figure>')
         # A lone upright photo would fill the screen, so its row is narrowed.
         solo = " row-solo" if len(row) == 1 and total < 1 else ""
         out += f'<div class="row{" row-tall" if tall else ""}{solo}">{figs}</div>\n'
@@ -146,7 +145,7 @@ def photo_rows(rows, eager_first=False):
 
 
 CATS = [c for c in C["categories"] if any(n in PHOTOS for r in c["rows"] for n in r)]
-PAGES = [("photo.html", "Photo"), *([("film.html", "Film")] if FILMS else []),
+PAGES = [("photo.html", "Photo"), *([("video.html", "Video")] if FILMS else []),
          ("clients.html", "Clients"), ("about.html", "About"), ("resume.html", "Resume")]
 MARK = ("M0 0L26 0L52 50L52 100L26 50L26 100L0 100ZM156 0L130 0L104 50L104 100L130 50L130 100L156 100Z"
         "M52 0L78 0L52 50ZM104 0L78 0L104 50ZM78 50L104 100L52 100Z")
@@ -169,7 +168,7 @@ def link_list():
 def page(file, title, desc, body, viewer=False):
     nav = "".join(f'<li><a href="{f}"{" aria-current=page" if f == file else ""}>{t}</a></li>' for f, t in PAGES)
     dialog = """<dialog class="viewer" aria-label="Photo viewer">
-<figure><img alt=""><figcaption></figcaption></figure>
+<figure><img alt=""></figure>
 <p class="count" aria-live="polite"></p>
 <div class="viewer-nav"><button type="button" data-step="-1" aria-label="Previous photo">&larr;</button><button type="button" data-step="1" aria-label="Next photo">&rarr;</button></div>
 <button type="button" class="close">Close</button>
@@ -188,7 +187,8 @@ def page(file, title, desc, body, viewer=False):
 <link rel="icon" href="logo/final/favicon.ico" sizes="32x32">
 <link rel="icon" href="logo/final/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo/final/apple-touch-icon.png">
-<script>try{{if(localStorage.theme==="light")document.documentElement.dataset.theme="light"}}catch(e){{}}</script>
+<script>try{{if(localStorage.theme==="light")document.documentElement.dataset.theme="light"}}catch(e){{}}
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;display=swap">
@@ -206,11 +206,12 @@ def page(file, title, desc, body, viewer=False):
 {body}
 </main>
 <footer>
-<a class="mail" href="mailto:{e(C['email'])}">Get in touch</a>
-<div><p>{e(C['name'])}<br>Photographer and filmmaker, {e(C['city'])}</p>
+<a class="mail" href="mailto:{e(C['email'])}">Get in touch{CURSOR}</a>
+<div><p>{e(C['name'])}<br>Photographer and videographer, {e(C['city'])}</p>
 <ul>{link_list()}</ul>
 <p class="address">{e(C['email'])}</p></div>
 </footer>
+<button type="button" class="to-top" aria-label="Back to top"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24.5"/><circle class="done" cx="26" cy="26" r="24.5" pathLength="100"/><path d="M26 18L35 34L17 34Z"/></svg></button>
 {dialog}
 </body>
 </html>
@@ -226,23 +227,23 @@ def film_block(f):
     w, h = M["films"][f["file"]]
     s = slug(f["file"])
     return (f'<figure style="--r:{w / h:.4f}"><video controls playsinline preload="none" width="{w}" height="{h}" '
-            f'poster="film/{s}.webp" src="film/{s}.mp4" aria-label="Film: {e(f["title"])}"></video>'
+            f'poster="film/{s}.webp" src="film/{s}.mp4" aria-label="Video: {e(f["title"])}"></video>'
             f'<figcaption>{e(f["title"])}</figcaption></figure>')
 
 
 def main():
-    who = f"{C['name']}, photographer and filmmaker in {C['city']}"
-    films = (f'<section class="films"><h2>Film</h2><div class="row">{"".join(map(film_block, FILMS))}</div>'
+    who = f"{C['name']}, photographer and videographer in {C['city']}"
+    films = (f'<section class="films"><h2>Video</h2><div class="row">{"".join(map(film_block, FILMS))}</div>'
              '</section>') if FILMS else ""
     hero = pause = ""
     if (FILM / "hero.mp4").exists():
         hero = ('<video class="hero-video" src="film/hero.mp4" poster="film/hero.webp" muted loop playsinline '
                 'preload="none" aria-hidden="true" tabindex="-1"></video>')
         pause = '<button type="button" class="pause" hidden>Pause video</button>'
-    page("index.html", who, f"Motorsport, sport, food and brand photography and film by {C['name']}, based in {C['city']}.", f"""
+    page("index.html", who, f"Motorsport, sport, food and brand photography and video by {C['name']}, based in {C['city']}.", f"""
 <section class="hero">
 {hero}
-<h1>I'm {e(C['name'])}, <em>a photographer and filmmaker</em> based in {e(C['city'])}.{CURSOR}</h1>
+<h1>I'm {e(C['name'])}, <em>a photographer and videographer</em> based in {e(C['city'])}.{CURSOR}</h1>
 <p class="hero-links"><a href="#work">See the work</a><a href="mailto:{e(C['email'])}">Get in touch</a></p>
 {pause}
 </section>
@@ -260,11 +261,11 @@ def main():
          f'<div class="page-head"><h1>Photography</h1><ul class="jump">{jump}</ul></div>{sections}', True)
 
     if FILMS:
-        page("film.html", f"Film by {C['name']}", f"Short films by {C['name']}, {C['city']}.",
-             f'<div class="page-head"><h1>Film</h1></div><section class="films"><div class="row">'
+        page("video.html", f"Video by {C['name']}", f"Short videos by {C['name']}, {C['city']}.",
+             f'<div class="page-head"><h1>Video</h1></div><section class="films"><div class="row">'
              f'{"".join(map(film_block, FILMS))}</div></section>')
     else:
-        (ROOT / "film.html").unlink(missing_ok=True)
+        (ROOT / "video.html").unlink(missing_ok=True)
 
     # Until originals/portrait.jpg exists, About shows one of the photographs instead.
     half = "(max-width: 700px) 100vw, 50vw"
