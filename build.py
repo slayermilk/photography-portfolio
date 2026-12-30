@@ -280,8 +280,11 @@ def main():
          f'<div class="page-head"><h1>Clients</h1></div><section class="clients"><ul>{client_rows("h2")}</ul></section>')
 
     r = C["resume"]
+    pdf = f"resume/{C['name']} Resume.pdf"
+    get = (f'<a class="print" href="{e(pdf.replace(" ", "%20"))}" download>Download resume</a>' if (ROOT / pdf).exists()
+           else '<button type="button" class="print">Print or save as PDF</button>')
     page("resume.html", f"{C['name']}, resume", r["summary"], f"""
-<div class="page-head resume-head"><h1>Resume</h1><button type="button" class="print">Print or save as PDF</button></div>
+<div class="page-head resume-head"><h1>Resume</h1>{get}</div>
 <div class="resume"><p class="print-only"><strong>{e(C['name'])}</strong><br>{e(C['city'])}, {e(C['email'])}</p>
 <p class="lead">{e(r['summary'])}</p>
 <section class="clients"><h2>Experience</h2><ul>{client_rows()}</ul></section>

@@ -24,6 +24,10 @@ The video behind the opening sentence is `hero_video` in `content.json`. The bui
 
 For a portrait on the About page, save it as `originals/portrait.jpg`.
 
+## Resume
+
+The Download button on the Resume page serves `resume/Mufazzal Mohammed Resume.pdf`. Replace that file, keeping its name, to update it.
+
 ## Turn on WhatsApp and Instagram
 
 Fill in `whatsapp` (full number with country code) and `instagram` (your handle) in `content.json`, then build. The links appear at the bottom of every page.

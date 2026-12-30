@@ -28,7 +28,7 @@ if (video) {
   }
 }
 
-document.querySelector(".print")?.addEventListener("click", () => print());
+document.querySelector("button.print")?.addEventListener("click", () => print());
 
 // Photo viewer. Without JavaScript the links simply open the large photo.
 const viewer = document.querySelector(".viewer");
