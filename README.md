@@ -12,6 +12,10 @@ python build.py
 
 This needs Python and ffmpeg. It rewrites the HTML pages, so don't edit those by hand.
 
+## Contact form
+
+The form sends through [Web3Forms](https://web3forms.com). Put its access key in `form_key` in `content.json` and build again. The key is meant to be public. While `form_key` is empty, the form opens a ready-written email instead.
+
 ## Add photos and videos
 
 1. Put the full-size file in `originals/`, keeping its name. That folder is not uploaded.

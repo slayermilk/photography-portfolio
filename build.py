@@ -146,7 +146,8 @@ def photo_rows(rows, eager_first=False):
 
 CATS = [c for c in C["categories"] if any(n in PHOTOS for r in c["rows"] for n in r)]
 PAGES = [("photo.html", "Photo"), *([("video.html", "Video")] if FILMS else []),
-         ("clients.html", "Clients"), ("about.html", "About"), ("resume.html", "Resume")]
+         ("clients.html", "Clients"), ("about.html", "About"), ("resume.html", "Resume"),
+         ("contact.html", "Contact")]
 MARK = ("M0 0L26 0L52 50L52 100L26 50L26 100L0 100ZM156 0L130 0L104 50L104 100L130 50L130 100L156 100Z"
         "M52 0L78 0L52 50ZM104 0L78 0L104 50ZM78 50L104 100L52 100Z")
 CURSOR = '<span class="cursor" aria-hidden="true"></span>'
@@ -165,7 +166,28 @@ def link_list():
     return "".join(f'<li><a href="{e(u)}">{t}</a></li>' for u, t in contacts())
 
 
+def contact_form():
+    """Sends to Web3Forms, which emails it on. Without a form_key it opens a ready-written email instead."""
+    key = C["form_key"]
+    send = (f'action="https://api.web3forms.com/submit" method="post"><input type="hidden" name="access_key" value="{e(key)}">'
+            if key else f'action="mailto:{e(C["email"])}" method="post" enctype="text/plain">')
+    kinds = "".join(f'<label><input type="radio" name="Looking for" value="{k}" required><span>{k}</span></label>'
+                    for k in ("Photo", "Video", "Photo and video"))
+    return f"""<form class="contact" data-email="{e(C['email'])}" {send}
+<input type="hidden" name="subject" value="New enquiry from your website">
+<input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>Your email<input type="email" name="email" autocomplete="email" maxlength="200" required></label>
+<fieldset><legend>What are you looking for?</legend><div class="choices">{kinds}</div></fieldset>
+<label>When and where <small>Optional</small><input name="When and where" maxlength="200"></label>
+<label>About the project<textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+<button class="print send">Send message</button>
+<p class="sent" role="status"></p>
+</form>"""
+
+
 def page(file, title, desc, body, viewer=False):
+    touch = "" if file == "contact.html" else f'<a class="mail" href="contact.html">Get in touch{CURSOR}</a>\n'
     nav = "".join(f'<li><a href="{f}"{" aria-current=page" if f == file else ""}>{t}</a></li>' for f, t in PAGES)
     dialog = """<dialog class="viewer" aria-label="Photo viewer">
 <figure><img alt=""></figure>
@@ -206,8 +228,7 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElem
 {body}
 </main>
 <footer>
-<a class="mail" href="mailto:{e(C['email'])}">Get in touch{CURSOR}</a>
-<div><p>{e(C['name'])}<br>Photographer and videographer, {e(C['city'])}</p>
+{touch}<div><p>{e(C['name'])}<br>Photographer and videographer, {e(C['city'])}</p>
 <ul>{link_list()}</ul>
 <p class="address">{e(C['email'])}</p></div>
 </footer>
@@ -244,7 +265,7 @@ def main():
 <section class="hero">
 {hero}
 <h1>I'm {e(C['name'])}, <em>a photographer and videographer</em> based in {e(C['city'])}.{CURSOR}</h1>
-<p class="hero-links"><a href="#work">See the work</a><a href="mailto:{e(C['email'])}">Get in touch</a></p>
+<p class="hero-links"><a href="#work">See the work</a><a href="contact.html">Get in touch</a></p>
 {pause}
 </section>
 <section class="work" id="work"><h2>Selected work</h2>
@@ -293,6 +314,8 @@ def main():
 <div><dt>Skills and tools</dt><dd>{e(', '.join(r['skills'] + r['tools']))}</dd></div>
 <div><dt>Education</dt><dd>{e(r['education'])}</dd></div>
 </dl></section></div>""")
+    page("contact.html", f"Contact {C['name']}", f"Get in touch with {C['name']} about a photo or video project.",
+         f'<div class="page-head"><h1>Get in touch</h1></div><section>{contact_form()}</section>')
     print(f"Built {len(PAGES) + 1} pages, {len(PHOTOS)} photos, {len(FILMS)} films.")
 
 

@@ -140,6 +140,26 @@ figcaption { padding: 8px 0 10px; color: var(--quiet); font-size: .9375rem; line
 .facts dt { font-weight: 650; }
 .print-only { display: none; }
 
+/* Contact form */
+.contact { display: grid; gap: 32px; max-width: 720px; }
+.contact label, .contact legend { font-weight: 600; }
+.contact small { margin-left: 8px; color: var(--quiet); font-size: .9375rem; font-weight: 400; }
+.contact input:not([type="radio"]), .contact textarea { display: block; width: 100%; margin-top: 8px; padding: 12px 0; font: inherit; font-weight: 400; font-size: 1.125rem; color: inherit; background: none; border: 0; border-bottom: 2px solid var(--quiet); border-radius: 0; }
+.contact textarea { resize: vertical; min-height: 9em; }
+.contact input:not([type="radio"]):focus, .contact textarea:focus { outline: 0; border-color: var(--accent); }
+.contact fieldset { border: 0; min-width: 0; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.choices label { position: relative; cursor: pointer; }
+.choices input { position: absolute; inset: 0; opacity: 0; }
+.choices span { display: block; padding: 11px 18px; border: 2px solid var(--quiet); font-weight: 550; }
+.choices label:hover span { border-color: var(--fg); }
+.choices :checked + span { border-color: var(--fg); background: var(--fg); color: var(--bg); }
+.choices :focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
+.contact .trap { display: none !important; }
+.send { justify-self: start; }
+.send:disabled { opacity: .6; }
+.sent { min-height: 1.6em; }
+
 /* Footer */
 footer { margin-top: clamp(80px, 12vw, 180px); padding: clamp(40px, 6vw, 88px) var(--pad) 104px; border-top: 1px solid var(--line); }
 .mail { display: inline-block; font-size: clamp(2.35rem, 9vw, 9.5rem); text-decoration: none; letter-spacing: -.045em; }

@@ -89,7 +89,8 @@ if (motion) {
   });
   prepare(".row figure", "uncover");
   prepare("section > h2, .clients li, .facts dl div, .more, .names li", "rise");
-  seen.observe(document.querySelector(".mail"));
+  const touch = document.querySelector(".mail");
+  if (touch) seen.observe(touch);
 }
 
 // The menu steps aside while scrolling down and returns on the way up. The ring shows how far down the page is.
@@ -138,7 +139,7 @@ if (motion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
     root.classList.toggle("own-cursor", on);
   };
   const lookAt = (target) => {
-    focusFrame.dataset.over = target?.closest?.(".row a, .viewer img") ? "photo" : target?.closest?.("a, button") ? "link" : "";
+    focusFrame.dataset.over = target?.closest?.(".row a, .viewer img") ? "photo" : target?.closest?.("a, button, .choices label") ? "link" : "";
     focusFrame.dataset.on = target?.closest?.(".mark") ? "mark" : target?.closest?.(".row a, .hero, .viewer, .portrait") ? "dark" : "";
   };
   addEventListener("pointermove", (event) => {
@@ -146,8 +147,8 @@ if (motion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
     mouse.x = event.clientX;
     mouse.y = event.clientY;
     if (!focusFrame.classList.contains("on")) Object.assign(trail, mouse);
-    // The browser's own video controls keep the normal pointer.
-    showCursor(!event.target.closest?.(".films video"));
+    // Video controls and text fields keep the normal pointer.
+    showCursor(!event.target.closest?.(".films video, .contact input:not([type='radio']), textarea"));
     point.style.transform = `translate3d(${mouse.x}px, ${mouse.y}px, 0)`;
     lookAt(event.target);
     if (!last) {
@@ -165,6 +166,40 @@ if (motion && matchMedia("(hover: hover) and (pointer: fine)").matches) {
   addEventListener("pointercancel", () => focusFrame.classList.remove("press"));
   root.addEventListener("pointerleave", () => showCursor(false));
 }
+
+// Contact form. Sends in place, and never loses what someone wrote.
+const form = document.querySelector(".contact");
+form?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = form.querySelector(".send");
+  const status = form.querySelector(".sent");
+  const data = Object.fromEntries(new FormData(form));
+  data.subject = `New enquiry from ${data.name}`;
+  if (!data.access_key) {
+    const text = ["name", "email", "Looking for", "When and where"].filter((key) => data[key]).map((key) => `${key[0].toUpperCase()}${key.slice(1)}: ${data[key]}`);
+    location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(`${text.join("\n")}\n\n${data.message}`)}`;
+    status.textContent = "Your email app should open with the message ready to send.";
+    return;
+  }
+  button.disabled = true;
+  button.textContent = "Sending";
+  status.textContent = "";
+  try {
+    const response = await fetch(form.action, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(data),
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!response.ok || !(await response.json()).success) throw new Error("not sent");
+    form.reset();
+    status.textContent = "Thank you, your message is sent. I'll reply by email.";
+  } catch {
+    status.textContent = `That didn't send. Please try again, or email ${form.dataset.email}.`;
+  }
+  button.disabled = false;
+  button.textContent = "Send message";
+});
 
 // Photo viewer. Without JavaScript the links simply open the large photo.
 const viewer = document.querySelector(".viewer");
