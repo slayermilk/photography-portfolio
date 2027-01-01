@@ -311,7 +311,9 @@ def main():
 <p class="lead">{e(r['summary'])}</p>
 <section class="clients"><h2>Experience</h2><ul>{client_rows()}</ul></section>
 <section class="facts"><dl>
-<div><dt>Skills and tools</dt><dd>{e(', '.join(r['skills'] + r['tools']))}</dd></div>
+<div><dt>Skills</dt><dd>{e(', '.join(r['skills']))}</dd></div>
+<div><dt>Tools</dt><dd>{e(', '.join(r['tools']))}</dd></div>
+<div><dt>Equipment</dt><dd>{e(', '.join(r['equipment']))}</dd></div>
 <div><dt>Education</dt><dd>{e(r['education'])}</dd></div>
 </dl></section></div>""")
     page("contact.html", f"Contact {C['name']}", f"Get in touch with {C['name']} about a photo or video project.",

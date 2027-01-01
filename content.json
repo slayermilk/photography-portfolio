@@ -99,10 +99,10 @@
   ],
 
   "clients": [
+    { "name": "Padel Beast", "type": "Sport", "text": "Marketing and content lead for the club and its lifestyle brand since 2026: photo, video, design, collection launches, weekly events and paid ads. The Instagram account grew from 1.8k to 3.4k followers." },
     { "name": "Kaburger", "type": "Food", "text": "Food photography for this Dubai cloud kitchen, shot and edited for its menu and online content." },
     { "name": "A2RL", "type": "Motorsport", "text": "Part of the media team covering an international racing event in Abu Dhabi." },
     { "name": "Emirates Drift Championship", "type": "Motorsport", "text": "Photographed the energy and motion of the drift battles." },
-    { "name": "Padel Beast", "type": "Sport", "text": "All media for the sports club and fashion brand: shoots for the team, clients and academies, and six months of events. The account grew from 1.8k to 3k followers." },
     { "name": "Hexagon Cup", "type": "Sport", "text": "Part of the media team for the launch at Emirates Palace, Abu Dhabi." },
     { "name": "@ligita.mo and @lasse_padel", "type": "Sport", "text": "Content with two leading padel creators on Instagram." }
   ],
@@ -116,7 +116,8 @@
   "resume": {
     "summary": "Photographer, videographer and graphic designer with a hands-on approach to visual storytelling. Experienced in producing content for events, brands and social media, from the shoot to the finished edit.",
     "skills": ["Photography", "Videography", "Photo editing", "Video production", "Graphic design", "Social media content"],
-    "tools": ["Claude", "Higgsfield"],
+    "tools": ["DaVinci Resolve", "Adobe Photoshop", "Adobe Lightroom", "Affinity", "Canva", "Claude", "Higgsfield", "ImagineArt"],
+    "equipment": ["Mirrorless, DSLR and phone cameras", "Osmo Pocket", "Action cameras", "Microphones", "Drones (beginner)"],
     "education": "High School Diploma, Capital Institute Abu Dhabi"
   }
 }
